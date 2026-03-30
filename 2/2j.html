@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2e</title>
+</head>
+<body>
+    <div id="js-container"></div>
+        <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel" >
+    function ProductDetails({name,price,discountPrice,imageSrc}){
+        return(
+            <div>
+                {
+
+                }
+                <img src={imageSrc} width="150" />
+                <p>{name}</p>
+                
+                
+                {discountPrice ? (
+                    <>
+                  <p><del>Price: ${price}</del></p>
+                  <p>Discount price: ${discountPrice}</p>
+                  </>
+                ):(
+                    <p>Price: ${price}</p>
+                )
+            }
+                
+                
+                <button>Add to Cart</button>
+            </div>
+        );
+    }
+    function App()
+    {
+        return(
+            <>
+               <ProductDetails
+               name="Cotton socks" 
+               
+               price="10.90"
+               discountPrice="5.45"
+               imageSrc="cotton-socks.png"
+               />
+               <ProductDetails
+               name="Tennis balls" 
+               price="6.00"
+               imageSrc="tennis-balls.png"
+               />
+               <ProductDetails
+               name="Plain T-Shirt" 
+               price="7.99"
+               imageSrc="plain-t-shirt.png"
+               />
+            </>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("js-container"));
+    root.render(<App/>);
+    </script>
+</body>
+</html>

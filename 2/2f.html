@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2e</title>
+</head>
+<body>
+    <div id="js-container"></div>
+        <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel" >
+    function ProductDetails({name,price}){
+        return(
+            <>
+                <p>{name}</p>
+                <p>{price}</p>
+                <button>Add to Cart</button>
+            </>
+        );
+    }
+    function App()
+    {
+        return(
+            <>
+               <ProductDetails
+               name="Cotton socks" 
+               price="10.90"
+               />
+               <ProductDetails
+               name="Tennis balls" 
+               price="6.00"
+               />
+               <ProductDetails
+               name="Plain T-Shirt" 
+               price="7.99"
+               />
+            </>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("js-container"));
+    root.render(<App/>);
+    </script>
+</body>
+</html>

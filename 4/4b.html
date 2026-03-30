@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+    <style>
+        .btn{
+            background-color:rgb(25,135,84);
+            color: white;
+            border-radius: 5px;
+            border:none;
+            padding: 10px 15px;
+            width: 60px;
+            cursor: pointer;
+        }
+    </style>
+  </head>
+  <body>
+    <div id="js-container"></div>
+
+    <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function App(){
+            const[isButton,setIsButton]=React.useState(true);
+            function Switch(){
+                if(isButton){
+
+                    setIsButton(false);
+                }else{
+                    setIsButton(true);
+                }
+            }                                  
+            return(
+                <>
+                    <button className="btn" onClick={Switch}>
+                        {isButton ? 'ON' :'OFF'}
+                    </button>
+                </>
+            )
+        }
+
+        
+
+        const container = ReactDOM.createRoot(document.querySelector("#js-container"));
+        container.render(<App/>)
+    </script>
+    
+</body>
+</html>

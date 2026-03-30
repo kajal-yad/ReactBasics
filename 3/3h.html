@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div id="js-container"></div>
+
+    <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function ChatInput(){
+            const [text,setText] = React.useState("");
+                function handleChange(e){
+                    setText(e.target.value);
+
+                }
+                function reset(){
+                    setText("");
+                }
+                function example(){
+                    setText('Alice');
+                }
+                function handleKeyDown(event){
+                    if(event.key === 'Enter'){
+                    setText(event.target.value);
+
+                    }
+                }
+            return(
+                <>
+                    <input placeholder="Type a name here" onChange={handleChange} onKeyDown={handleKeyDown} value={text}/>
+                    <button onClick={reset}>Reset</button>
+                    <button onClick={example}>Example</button>
+                    <p>hello {text}</p>
+                </>
+            )
+        }
+
+        const root = ReactDOM.createRoot(document.querySelector("#js-container"));
+        root.render(<ChatInput/>);
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React App</title>
+  </head>
+  <body>
+    <div id="js-container"></div>
+
+    <!-- React + ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+     <!-- Babel for JSX -->
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel" >
+      
+        const socks = 10;
+        const tshirt = 8;
+        const tshirtQty = 2;
+
+        const productCost = socks + (tshirt*tshirtQty);
+        console.log("Total product cost:",productCost);
+        
+        const container = document.querySelector('#js-container');
+        ReactDOM.createRoot(container).render(<h2>Product cost: ${productCost}</h2>);
+    </script>
+  </body>
+</html>

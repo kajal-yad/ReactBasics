@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div id="js-container"></div>
+
+    <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      function Chatbot() {
+        const [inputText,setInputText]=React.useState('');
+        function saveInputText(event){
+          
+          setInputText(event.target.value);
+        }
+
+        function sendMessage(){
+          console.log(inputText);
+        }
+        return (
+          <>
+            <input 
+             placeholder="Send message to Chatbot" 
+             size="30"
+             onChange={saveInputText}
+            />
+            <button
+            onClick={sendMessage}
+            >send</button>
+          </>
+        );
+      }
+
+      function ChatMessage({message,sender}){
+       // const message = props.message;
+       // const sender = props.sender;
+
+       // const {message,sender} = props;
+        /*
+        if(sender === 'robot'){
+           return(
+          <div>
+             
+            <img src="robot.png" width="50"/>
+          {message}
+          </div>
+        );
+        }
+        */
+        return(
+          <div>
+            {sender === 'robot' && (
+              <img src="robot.png" width="50"/>
+            )}
+           {message}
+           {sender==='user' && (
+            <img src="user.png" width="50"/>
+          )}
+          </div>
+        );
+      }
+
+      function ChatMessages(){
+        const [chatMessages,setChatMessages] = React.useState([{
+          message:'Hello chatbot',
+          sender:'user',
+          id: 'id1'
+        },{
+          message:'Hello how can I help you?',
+          sender:'robot',
+          id:'id2'
+        },
+      {
+        message:'Can you get me today date?',
+        sender:'user',
+        id:'id3'
+      },{
+        message:'Today is 23 Jan',
+        sender:'robot',
+        id:'id4'
+      }]);
+      //const [chatMessages,setChatMaessages]=array;
+      // const chatMessages =array[0];
+      //const setChatMessages = array[1]; 
+
+      function SendMessage(){
+        setChatMessages([
+          ...chatMessages,
+          {
+            message:'test',
+            sender:'user',
+            id:crypto.randomUUID()
+          }
+        ]);
+      }
+      return(
+        <>
+        <button onClick={SendMessage}>Send message</button>
+      {chatMessages.map((chatMessage)=>{
+            return (
+              <ChatMessage
+              message={chatMessage.message}
+              sender={chatMessage.sender}
+              key={chatMessage.id}
+              />
+            );
+          })}
+          </>
+        );
+      }
+      
+      function App(){
+        
+        return(
+           <>
+          <Chatbot />
+          <ChatMessages/>
+
+        </>
+        );
+      }
+
+    
+
+      const root = ReactDOM.createRoot(document.getElementById("js-container"));
+      root.render(<App/>);
+    </script>
+  </body>
+</html>

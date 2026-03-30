@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input placeholder="Type something" id="inputBox">
+    <p class="text"></p>
+    <script>
+        const root = document.getElementById("inputBox");
+        const output = document.querySelector(".text");
+        root.addEventListener("input",()=>{
+            output.innerText=root.value;
+        })
+    </script>
+</body>
+</html>

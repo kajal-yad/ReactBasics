@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+    <style>
+        body{
+            font-family: Arial;
+        }
+
+        .title{
+            font-size: 25px;
+        }
+        .login-Input{
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            width: 200px;
+            border-width: 1px;
+        }
+        .login-button{
+            padding: 10px 15px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            color: white;
+            background-color: rgb(0,123,255);
+
+        }
+        
+    </style>
+  </head>
+  <body>
+    <div id="js-container"></div>
+
+    <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function LoginForm(){
+            const[show,setShow] = React.useState(false);
+            
+            return(
+                     <>
+                      <div>
+                    <input placeholder="Email" className="login-Input"/>
+                    </div>
+                    <div>
+                    <input placeholder="Password" type={show ? 'text' : 'password'} className="login-Input"/>
+                    
+                    </div>
+                    <button className="login-button">Login</button>
+                    <button className="login-button">Sign Up</button>
+                     </>
+            )
+        }
+        function App(){
+            
+
+            return(
+                <>
+                    <p className="title">Hello, welcome to my website</p>
+                   
+                    <LoginForm />
+                    
+
+                </>
+            )
+        }
+
+        
+
+        const container = ReactDOM.createRoot(document.querySelector("#js-container"));
+        container.render(<App/>)
+    </script>
+    
+</body>
+</html>

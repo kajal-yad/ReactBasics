@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input placeholder="Add item" id="inputBox">
+    <button onclick="addItem()">Add</button>
+    <ul id="list"></ul>
+    <script>
+        function addItem(){
+            const input = document.querySelector("#inputBox");
+            const list = document.querySelector("#list");
+
+            const li = document.createElement("li");
+            li.innerText = input.value;
+
+            list.appendChild(li);
+            input.value="";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div id="js-container"></div>
+
+    <!-- OFFICIAL REACT CDN v18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <!-- Babel (for JSX) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function Counter({count,setCount}){
+            
+            
+            function Increment(){
+                setCount(count+1);
+                
+            }
+            function reset(){
+
+            }
+            return(
+                <>
+                    <button onClick={Increment}>
+                        clicked {count} {count ===1 ? 'time':'times' }</button>
+                    
+                </>
+            );
+        }
+       
+        function App(){
+            const [count,setCount]=React.useState(0);
+            function resetCount()
+            {
+                setCount(0);
+            }
+            return(
+                <>
+                    <Counter 
+                    count={count}
+                    setCount={setCount}
+                    />
+                    <Counter
+                    count={count}
+                    setCount={setCount}
+                    />
+                    <button onClick={resetCount}>Reset</button>
+                </>
+            )
+        }
+
+        const root = ReactDOM.createRoot(document.querySelector("#js-container"));
+        root.render(<App />);
+    </script>
+    
+</body>
+</html>
